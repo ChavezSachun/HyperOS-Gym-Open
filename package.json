@@ -1,0 +1,44 @@
+{
+    "name": "hyperos-desktop",
+    "productName": "HyperOS",
+    "private": true,
+    "version": "1.6.2-beta.1",
+    "description": "HyperOS - Consola de Rendimiento e Hipertrofia",
+    "author": "HyperOS Team",
+    "type": "module",
+    "license": "MIT",
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc -b && vite build",
+        "build:singlefile": "tsc -b && vite build --config vite.singlefile.config.ts",
+        "apk:sync": "npm run build -- --mode android && npx cap sync android",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "@capacitor/android": "^8.5.3",
+        "@capacitor/cli": "^8.5.3",
+        "@capacitor/core": "^8.5.3",
+        "canvas-confetti": "^1.9.4",
+        "clsx": "^2.1.1",
+        "dexie": "^4.0.11",
+        "dexie-react-hooks": "^1.1.7",
+        "lucide-react": "^1.16.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "recharts": "^2.15.1",
+        "tailwind-merge": "^3.0.2"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.9",
+        "@types/canvas-confetti": "^1.9.0",
+        "@types/node": "^22.13.5",
+        "@types/react": "^19.0.10",
+        "@types/react-dom": "^19.0.4",
+        "@vitejs/plugin-react": "^4.3.4",
+        "tailwindcss": "^4.0.9",
+        "typescript": "^5.7.3",
+        "vite": "^6.2.0",
+        "vite-plugin-pwa": "^0.21.1",
+        "vite-plugin-singlefile": "^2.3.3"
+    }
+}

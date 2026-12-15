@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HyperOS</string>
+    <string name="title_activity_main">HyperOS</string>
+    <string name="package_name">com.hyperos.gym</string>
+    <string name="custom_url_scheme">com.hyperos.gym</string>
+</resources>

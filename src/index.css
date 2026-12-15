@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --android-safe-top: 0px;
+    --android-safe-bottom: 0px;
+    --android-safe-left: 0px;
+    --android-safe-right: 0px;
+    --safe-top: max(env(safe-area-inset-top, 0px), var(--android-safe-top, 0px));
+    --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--android-safe-bottom, 0px));
+    --safe-left: max(env(safe-area-inset-left, 0px), var(--android-safe-left, 0px));
+    --safe-right: max(env(safe-area-inset-right, 0px), var(--android-safe-right, 0px));
+  }
+
+  :root, [data-theme="emerald"] {
+    --theme-primary: #10b981;
+    --theme-primary-hover: #34d399;
+    --theme-accent: #34d399;
+    --theme-glow: rgba(16, 185, 129, 0.35);
+    --theme-bg: rgba(16, 185, 129, 0.15);
+    --theme-border: rgba(16, 185, 129, 0.4);
+    --theme-text: #6ee7b7;
+  }
+
+  [data-theme="violet"] {
+    --theme-primary: #a855f7;
+    --theme-primary-hover: #c084fc;
+    --theme-accent: #c084fc;
+    --theme-glow: rgba(168, 85, 247, 0.35);
+    --theme-bg: rgba(168, 85, 247, 0.15);
+    --theme-border: rgba(168, 85, 247, 0.4);
+    --theme-text: #d8b4fe;
+  }
+
+  [data-theme="crimson"] {
+    --theme-primary: #ef4444;
+    --theme-primary-hover: #f87171;
+    --theme-accent: #f87171;
+    --theme-glow: rgba(239, 68, 68, 0.35);
+    --theme-bg: rgba(239, 68, 68, 0.15);
+    --theme-border: rgba(239, 68, 68, 0.4);
+    --theme-text: #fca5a5;
+  }
+
+  [data-theme="ocean"] {
+    --theme-primary: #0ea5e9;
+    --theme-primary-hover: #38bdf8;
+    --theme-accent: #38bdf8;
+    --theme-glow: rgba(14, 165, 233, 0.35);
+    --theme-bg: rgba(14, 165, 233, 0.15);
+    --theme-border: rgba(14, 165, 233, 0.4);
+    --theme-text: #7dd3fc;
+  }
+
+  [data-theme="monochrome"] {
+    --theme-primary: #f4f4f5;
+    --theme-primary-hover: #ffffff;
+    --theme-accent: #e4e4e7;
+    --theme-glow: rgba(244, 244, 245, 0.25);
+    --theme-bg: rgba(244, 244, 245, 0.12);
+    --theme-border: rgba(244, 244, 245, 0.35);
+    --theme-text: #ffffff;
+  }
+
+  [data-theme="gold"] {
+    --theme-primary: #f59e0b;
+    --theme-primary-hover: #fbbf24;
+    --theme-accent: #fbbf24;
+    --theme-glow: rgba(245, 158, 11, 0.35);
+    --theme-bg: rgba(245, 158, 11, 0.15);
+    --theme-border: rgba(245, 158, 11, 0.4);
+    --theme-text: #fcd34d;
+  }
+
+  html,
+  body {
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #09090b;
+    color: #f4f4f5;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Tipografía monoespaciada de alto rendimiento */
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* =========================================================
+   ESTILOS DE BARRAS DE DESPLAZAMIENTO (SCROLLBARS / DESLIZANTES)
+   ADAPTADAS DINÁMICAMENTE AL TEMA ACTIVO DE HYPEROS
+   ========================================================= */
+
+/* Estándar moderno W3C (Firefox y navegadores compatibles) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--theme-border) transparent;
+}
+
+*:hover {
+  scrollbar-color: var(--theme-primary) transparent;
+}
+
+/* Motores WebKit (Chrome, Edge, Brave, Opera, Safari, Electron) */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(9, 9, 11, 0.6);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--theme-border);
+  border-radius: 9999px;
+  border: 1.5px solid rgba(9, 9, 11, 0.8);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-primary);
+  box-shadow: 0 0 10px var(--theme-glow);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--theme-primary-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Eliminar por completo las flechas cuadradas anticuadas de Windows */
+::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Utilidad para scrollbar personalizado con clase explícita */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(9, 9, 11, 0.4);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--theme-border);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-primary);
+  box-shadow: 0 0 10px var(--theme-glow);
+}
+
+/* Ocultar barra de desplazamiento manteniendo el scroll táctil */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================
+   DESLIZANTES DE RANGO (INPUT TYPE="RANGE") ADAPTADOS AL TEMA
+   ========================================================= */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(24, 24, 27, 0.8);
+  border-radius: 9999px;
+  height: 6px;
+  outline: none;
+  border: 1px solid rgba(39, 39, 42, 0.8);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--theme-primary);
+  border: 2px solid #09090b;
+  box-shadow: 0 0 10px var(--theme-glow);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: var(--theme-primary-hover);
+  box-shadow: 0 0 16px var(--theme-glow);
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--theme-primary);
+  border: 2px solid #09090b;
+  box-shadow: 0 0 10px var(--theme-glow);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  transform: scale(1.15);
+  background: var(--theme-primary-hover);
+  box-shadow: 0 0 16px var(--theme-glow);
+}
+
+input[type="range"]::-moz-range-track {
+  background: rgba(24, 24, 27, 0.8);
+  border-radius: 9999px;
+  height: 6px;
+}
+
+/* Micro-animaciones fluidas */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Safe area insets universales para móviles, notch, Dynamic Island y barra de gestos */
+.safe-pt {
+  padding-top: var(--safe-top);
+}
+
+.safe-pb {
+  padding-bottom: max(16px, var(--safe-bottom));
+}
+
+.safe-px {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.safe-py {
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+
+/* =========================================================
+   SOBRESCRITURA DINÁMICA DE CLASES PARA SOPORTE DE TEMAS GLOBALES
+   ========================================================= */
+[data-theme] .bg-emerald-500,
+[data-theme] .bg-emerald-600 {
+  background-color: var(--theme-primary) !important;
+}
+
+[data-theme] .hover\:bg-emerald-400:hover,
+[data-theme] .hover\:bg-emerald-500:hover {
+  background-color: var(--theme-primary-hover) !important;
+}
+
+[data-theme] .text-emerald-400,
+[data-theme] .text-emerald-300,
+[data-theme] .text-emerald-500 {
+  color: var(--theme-text) !important;
+}
+
+[data-theme] .border-emerald-500,
+[data-theme] .border-emerald-500\/60,
+[data-theme] .border-emerald-500\/50,
+[data-theme] .border-emerald-500\/40,
+[data-theme] .border-emerald-500\/30,
+[data-theme] .border-emerald-500\/20 {
+  border-color: var(--theme-border) !important;
+}
+
+[data-theme] .bg-emerald-500\/20,
+[data-theme] .bg-emerald-500\/15,
+[data-theme] .bg-emerald-500\/10,
+[data-theme] .bg-emerald-950\/20,
+[data-theme] .bg-emerald-950\/40 {
+  background-color: var(--theme-bg) !important;
+}
+
+[data-theme] .shadow-emerald-500\/20,
+[data-theme] .shadow-emerald-500\/30 {
+  box-shadow: 0 10px 25px -5px var(--theme-glow) !important;
+}
+
+[data-theme] .from-emerald-600 {
+  --tw-gradient-from: var(--theme-primary) var(--tw-gradient-from-position) !important;
+}
+
+[data-theme] .to-emerald-400 {
+  --tw-gradient-to: var(--theme-accent) var(--tw-gradient-to-position) !important;
+}
+
+[data-theme] .selection\:bg-emerald-500\/30::selection {
+  background-color: var(--theme-bg) !important;
+}
+
+[data-theme] .ring-emerald-500\/40 {
+  --tw-ring-color: var(--theme-border) !important;
+}

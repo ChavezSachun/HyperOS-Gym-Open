@@ -1,0 +1,9 @@
+{
+  "appId": "com.hyperos.gym",
+  "appName": "HyperOS",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
